@@ -4,6 +4,7 @@ export class TileObject extends Phaser.Physics.Arcade.Sprite {
     super(scene, x, y, key, frame);
     scene.add.existing(this);
     scene.physics.add.existing(this);
+    // this.scale = 0.025; // may or may not be necessary
 
     applyRotationAndFlip(this, obj);
   }

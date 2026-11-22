@@ -1,4 +1,4 @@
-import { ProjectileObject } from "./ProjectileObject";
+import { ProjectileObject } from "./ProjectileObject.js";
 
 export class Player extends ProjectileObject {
   constructor(scene, map, obj) {

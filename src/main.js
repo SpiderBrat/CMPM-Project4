@@ -9,7 +9,7 @@ const config = {
     height: 720,
     backgroundColor: '#000000',
     pixelArt: true,
-    physics: {default: "arcade"},
+    physics: {default: "arcade", debug: true},
     scene: [
         Start
     ],

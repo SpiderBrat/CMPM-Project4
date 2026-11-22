@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="9">
+ <editorsettings>
+  <export target="TestMap.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="planetsTileset" tilewidth="1280" tileheight="1280" tilecount="10" columns="5" tilerendersize="grid" fillmode="preserve-aspect-fit">
+  <grid orientation="orthogonal" width="32" height="32"/>
+  <image source="../planetsTileset.png" width="6400" height="2560"/>
+ </tileset>
+ <tileset firstgid="11" name="planetsTileset_32px" tilewidth="32" tileheight="32" tilecount="10" columns="5">
+  <image source="../planetsTileset_32px.png" width="160" height="64"/>
+ </tileset>
+ <layer id="1" name="background" width="20" height="10">
+  <data encoding="csv">
+13,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="2" name="planets">
+  <object id="6" name="planet" type="MassObject" gid="11" x="32" y="64" width="32" height="32">
+   <properties>
+    <property name="initialVelocityX" type="int" value="10"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="7" name="planet" type="MassObject" gid="14" x="128" y="128" width="32" height="32">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="8" name="planet" type="MassObject" gid="17" x="32" y="128" width="32" height="32">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="3" name="test"/>
+</map>
