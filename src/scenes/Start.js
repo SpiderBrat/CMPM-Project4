@@ -1,4 +1,5 @@
 import { MassObject } from "../gameobjects/MassObject.js";
+import { Player } from "../gameobjects/Player.js";
 
 export class Start extends Phaser.Scene{
   constructor(){
@@ -27,11 +28,13 @@ export class Start extends Phaser.Scene{
     map.createLayer('background', tilesets);
 
     this.gravity_group = this.add.group("gravity");
-    this.createObjects(map);
+    this.createPlayer(map);
+    this.createObjects(map);  
     this.setupCamera(map);
 
     this.physics.add.collider(this.gravity_group, this.gravity_group);
 
+    this.setupControls();
   }
 
   setupCamera(map) {
@@ -39,14 +42,24 @@ export class Start extends Phaser.Scene{
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
   }
 
+  setupControls() {
+    this.cursors = this.input.keyboard.createCursorKeys();
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,SPACE,ESC');
+  }
+
   createObjects(map) {
     const make = (cls, ObjectClass) => this.objectsOfClass(map, cls)
-        .map(obj => new ObjectClass(this, map, obj));
+        .map(obj => new ObjectClass(this, map, obj, this.player));
     
     this.massObjects = make('MassObject', MassObject);
     for (var obj of this.massObjects) {
       this.gravity_group.add(obj);
     }
+  }
+
+  createPlayer(map) {
+    const spawn = this.objectsOfClass(map, 'player')[0];
+    this.player = new Player(this, map, spawn);
   }
 
   objectsOfClass(map, cls) {
@@ -55,16 +68,17 @@ export class Start extends Phaser.Scene{
         .filter(obj => obj.type === cls);
   }
 
-  update(){
+  update(time){
     // console.log(this.massObjects);
-    for (var obj of this.massObjects) {
-      let force = obj.getGravity(this.massObjects);
-      obj.applyGravity(force);
-    }
+    // for (var obj of this.massObjects) {
+    //   let force = obj.getGravity(this.massObjects);
+    //   obj.applyGravity(force);
+    // }
+    this.player.update(time, this.cursors, this.keys)
+    this.player.applyGravity(this.player.getGravity(this.massObjects));
+
+    
 
   }
 
-  // update(){
-
-  // }
 }

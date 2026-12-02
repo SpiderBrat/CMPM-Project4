@@ -44,8 +44,8 @@ export class GravityObject extends TileObject {
     let acceleration = new Phaser.Math.Vector2(netForce.x / this.mass, netForce.y / this.mass);
     const velocityX = this.body.velocity.x;
     const velocityY = this.body.velocity.y;
-    let newVelocityX = velocityX + acceleration.x
-    let newVelocityY = velocityY + acceleration.y
+    let newVelocityX = velocityX + acceleration.x;
+    let newVelocityY = velocityY + acceleration.y;
     this.setVelocityX(newVelocityX);
     this.setVelocityY(newVelocityY);
     // this.body.setAcceleration(acceleration.x, acceleration.y);    

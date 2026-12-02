@@ -3,8 +3,7 @@
  "infinite":false,
  "layers":[
         {
-         "data":[13, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+         "data":[13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -12,7 +11,8 @@
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],
          "height":10,
          "id":1,
          "name":"background",
@@ -38,7 +38,7 @@
                         {
                          "name":"initialVelocityX",
                          "type":"int",
-                         "value":10
+                         "value":0
                         }, 
                         {
                          "name":"initialVelocityY",
@@ -48,7 +48,7 @@
                         {
                          "name":"mass",
                          "type":"int",
-                         "value":100
+                         "value":1000
                         }],
                  "rotation":0,
                  "type":"MassObject",
@@ -77,14 +77,14 @@
                         {
                          "name":"mass",
                          "type":"int",
-                         "value":100
+                         "value":1000
                         }],
                  "rotation":0,
                  "type":"MassObject",
                  "visible":true,
                  "width":32,
-                 "x":128,
-                 "y":128
+                 "x":248,
+                 "y":176
                 }, 
                 {
                  "gid":17,
@@ -106,14 +106,14 @@
                         {
                          "name":"mass",
                          "type":"int",
-                         "value":100
+                         "value":1000
                         }],
                  "rotation":0,
                  "type":"MassObject",
                  "visible":true,
                  "width":32,
-                 "x":32,
-                 "y":128
+                 "x":408,
+                 "y":256
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -125,7 +125,36 @@
          "draworder":"topdown",
          "id":3,
          "name":"test",
-         "objects":[],
+         "objects":[
+                {
+                 "gid":20,
+                 "height":32,
+                 "id":9,
+                 "name":"Test_player",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":100
+                        }],
+                 "rotation":0,
+                 "type":"player",
+                 "visible":true,
+                 "width":32,
+                 "x":88,
+                 "y":192
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -133,7 +162,7 @@
          "y":0
         }],
  "nextlayerid":4,
- "nextobjectid":9,
+ "nextobjectid":10,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

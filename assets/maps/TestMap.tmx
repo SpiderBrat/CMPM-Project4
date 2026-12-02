@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="9">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="10">
  <editorsettings>
   <export target="TestMap.json" format="json"/>
  </editorsettings>
@@ -27,19 +27,28 @@
  <objectgroup id="2" name="planets">
   <object id="6" name="planet" type="MassObject" gid="11" x="32" y="64" width="32" height="32">
    <properties>
-    <property name="initialVelocityX" type="int" value="10"/>
+    <property name="initialVelocityX" type="int" value="0"/>
     <property name="initialVelocityY" type="int" value="0"/>
-    <property name="mass" type="int" value="100"/>
+    <property name="mass" type="int" value="1000"/>
    </properties>
   </object>
-  <object id="7" name="planet" type="MassObject" gid="14" x="128" y="128" width="32" height="32">
+  <object id="7" name="planet" type="MassObject" gid="14" x="248" y="176" width="32" height="32">
    <properties>
     <property name="initialVelocityX" type="int" value="0"/>
     <property name="initialVelocityY" type="int" value="0"/>
-    <property name="mass" type="int" value="100"/>
+    <property name="mass" type="int" value="1000"/>
    </properties>
   </object>
-  <object id="8" name="planet" type="MassObject" gid="17" x="32" y="128" width="32" height="32">
+  <object id="8" name="planet" type="MassObject" gid="17" x="408" y="256" width="32" height="32">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="3" name="test">
+  <object id="9" name="Test_player" type="player" gid="20" x="88" y="192" width="32" height="32">
    <properties>
     <property name="initialVelocityX" type="int" value="0"/>
     <property name="initialVelocityY" type="int" value="0"/>
@@ -47,5 +56,4 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="3" name="test"/>
 </map>
