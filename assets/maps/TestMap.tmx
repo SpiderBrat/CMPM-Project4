@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="10">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="11">
  <editorsettings>
   <export target="TestMap.json" format="json"/>
  </editorsettings>
@@ -12,8 +12,7 @@
  </tileset>
  <layer id="1" name="background" width="20" height="10">
   <data encoding="csv">
-13,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -21,10 +20,11 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13
 </data>
  </layer>
- <objectgroup id="2" name="planets">
+ <objectgroup id="2" name="MassObjects">
   <object id="6" name="planet" type="MassObject" gid="11" x="32" y="64" width="32" height="32">
    <properties>
     <property name="initialVelocityX" type="int" value="0"/>
@@ -43,11 +43,15 @@
    <properties>
     <property name="initialVelocityX" type="int" value="0"/>
     <property name="initialVelocityY" type="int" value="0"/>
+    <property name="isDestination" type="bool" value="true"/>
     <property name="mass" type="int" value="1000"/>
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="3" name="test">
+ <objectgroup id="4" name="Collectables">
+  <object id="10" name="fuel_cell" type="Collectable" gid="15" x="200" y="280" width="16" height="16"/>
+ </objectgroup>
+ <objectgroup id="3" name="Player">
   <object id="9" name="Test_player" type="player" gid="20" x="88" y="192" width="32" height="32">
    <properties>
     <property name="initialVelocityX" type="int" value="0"/>

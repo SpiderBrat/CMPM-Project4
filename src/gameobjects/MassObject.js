@@ -6,11 +6,18 @@ export class MassObject extends GravityObject {
   constructor(scene, map, obj, player){
     super(scene, map, obj);
     this.isDestination = getProp(obj, 'isDestination') ?? false;
+    this.type = obj.name ?? 'planet';
+    
+    // console.log(obj);
 
+    if (this.type == 'planet') {
+      this.setImmovable(true);
+    } else if (this.type == 'asteroid') {
+      // TODO
+    }
 
     this.makeRound();
 
-    // overlap?
     scene.physics.add.collider(player, this, () => player.onTouch(this));
     
   }

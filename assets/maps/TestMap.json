@@ -26,7 +26,7 @@
         {
          "draworder":"topdown",
          "id":2,
-         "name":"planets",
+         "name":"MassObjects",
          "objects":[
                 {
                  "gid":11,
@@ -104,6 +104,11 @@
                          "value":0
                         }, 
                         {
+                         "name":"isDestination",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"mass",
                          "type":"int",
                          "value":1000
@@ -123,8 +128,32 @@
         }, 
         {
          "draworder":"topdown",
+         "id":4,
+         "name":"Collectables",
+         "objects":[
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":10,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":200,
+                 "y":280
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
          "id":3,
-         "name":"test",
+         "name":"Player",
          "objects":[
                 {
                  "gid":20,
@@ -161,8 +190,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":4,
- "nextobjectid":10,
+ "nextlayerid":5,
+ "nextobjectid":11,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

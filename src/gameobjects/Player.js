@@ -2,6 +2,8 @@ import { GravityObject } from "./GravityObject.js";
 const ROTATION_SPEED = 100;
 const THRUST_FORCE = 100;
 const MAX_FUEL = 1000;
+const FUEL_RATE = 30; // units of fuel used per second of thrust
+
 
 
 export class Player extends GravityObject {
@@ -9,12 +11,22 @@ export class Player extends GravityObject {
     super(scene, map, obj);
     this.fuel = MAX_FUEL;
 
-    this.body.debugShowBody = true;
+    this.shields = 0;
+
+    this.blasters = false;
+    // this.body.debugShowBody = true;
     // this.thrust = getProp(...)
+
+    // handle delta time
+    this.last_update = 0;
 
   }
   // Called by the level every frame with its keyboard keys
   update(time, cursors, keys) {
+    let delta = (time - this.last_update) / 1000;
+    // console.log(time);
+    this.last_update = time;
+    
     const left  = cursors.left.isDown  || keys.A.isDown;
     const right = cursors.right.isDown || keys.D.isDown;
     const thrust  = cursors.up.isDown || keys.W.isDown || keys.SPACE.isDown;
@@ -45,7 +57,15 @@ export class Player extends GravityObject {
         this.setVelocityX(newVelocityX);
         this.setVelocityY(newVelocityY); 
       }
-    } 
+      if (left || right || thrust) {
+        this.fuel -= FUEL_RATE * delta;
+        if (this.fuel < 0) this.fuel = 0;
+        //
+        // console.log(this.fuel);
+      }
+    } else {
+      
+    }
 
 
   }
@@ -53,25 +73,37 @@ export class Player extends GravityObject {
   // Called whenever the player comes into contact with an object  
   onTouch(obj) {
     // console.log(obj);
-    // Pseudo code for handling different types of objects the player can collide with
-    /* 
-    const type = object type
-    switch (type):
-      case 'destination':
-        win
-        break;
-      case 'planet':
+    // Handle the different types of objects the player can collide with
+    const type = obj.type ?? 'Empty';
+    switch (type) {
+      case 'planet':  // no break because behavior for planets and asteroids should be the same
       case 'asteroid':
-        check for shield
-        game over
+        if (obj.isDestination) {
+          this.scene.onWin();
+        } else {
+          if (this.shields > 0 /* || time since last activated < shield duration*/) {
+            this.shields--;
+            // set duration timer
+          } else {
+            // game over
+          }
+        }
         break;
       case 'fuel_cell':
-        refuel
+        this.fuel += obj.value;
+        if (this.fuel > MAX_FUEL) this.fuel = MAX_FUEL;
         break;
-      case 'powerup':
-        activate power
+      case 'shield':
+        this.shields++
         break;
-    */
+      case 'blasters':
+        // activate blasters
+        break;
+      case 'Empty':
+        console.log("empty type field: ", obj, "\n");
+      default:
+        console.log("unexpected type: ", type, ". from obj: ", obj, "\n");
+    }
 
 
   }

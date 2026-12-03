@@ -1,3 +1,4 @@
+import { Collectable } from "../gameobjects/Collectable.js";
 import { MassObject } from "../gameobjects/MassObject.js";
 import { Player } from "../gameobjects/Player.js";
 
@@ -32,6 +33,9 @@ export class Start extends Phaser.Scene{
     this.createObjects(map);  
     this.setupCamera(map);
 
+    // TODO: add dedicated HUD
+    this.fuel_label = this.add.text(0, 0, 'Fuel: ' + this.player.fuel, {fontSize: '32px', fill: '#FFFFFF'}).setScrollFactor(0);
+
     this.physics.add.collider(this.gravity_group, this.gravity_group);
 
     this.setupControls();
@@ -55,6 +59,8 @@ export class Start extends Phaser.Scene{
     for (var obj of this.massObjects) {
       this.gravity_group.add(obj);
     }
+
+    make('Collectable', Collectable);
   }
 
   createPlayer(map) {
@@ -68,17 +74,24 @@ export class Start extends Phaser.Scene{
         .filter(obj => obj.type === cls);
   }
 
+  onWin() {
+    console.log("Win");
+    // TODO
+  }
+
   update(time){
     // console.log(this.massObjects);
-    // for (var obj of this.massObjects) {
-    //   let force = obj.getGravity(this.massObjects);
-    //   obj.applyGravity(force);
-    // }
+    for (var obj of this.massObjects) {
+      if (obj.type != 'planet') {
+        let force = obj.getGravity(this.massObjects);
+        obj.applyGravity(force);
+      }
+    }
     this.player.update(time, this.cursors, this.keys)
     this.player.applyGravity(this.player.getGravity(this.massObjects));
 
-    
-
+    // TODO: move to dedicated HUD
+    this.fuel_label.text = "Fuel: " +  Math.trunc(this.player.fuel);
   }
 
 }
