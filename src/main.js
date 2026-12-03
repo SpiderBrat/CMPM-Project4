@@ -1,4 +1,11 @@
-import { Start } from './scenes/Start.js';
+import { GameOver } from './scenes/GameOver.js';
+import { Level } from './scenes/Level.js';
+import { Menu, LEVELS } from './scenes/Menu.js';
+import { Win } from './scenes/Win.js';
+
+const levelScenes = LEVELS.map(level => {
+    return new Level(level.key, level.mapName);
+});
 
 const config = {
     type: Phaser.AUTO,
@@ -11,7 +18,7 @@ const config = {
     pixelArt: true,
     physics: {default: "arcade", debug: true},
     scene: [
-        Start
+        Menu, ...levelScenes, GameOver, Win
     ],
     scale: {
         mode: Phaser.Scale.FIT,

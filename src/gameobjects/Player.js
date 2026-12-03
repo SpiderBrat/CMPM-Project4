@@ -79,13 +79,13 @@ export class Player extends GravityObject {
       case 'planet':  // no break because behavior for planets and asteroids should be the same
       case 'asteroid':
         if (obj.isDestination) {
-          this.scene.onWin();
+          this.scene.onWin(this);
         } else {
           if (this.shields > 0 /* || time since last activated < shield duration*/) {
             this.shields--;
             // set duration timer
           } else {
-            // game over
+            this.scene.onLoss();
           }
         }
         break;

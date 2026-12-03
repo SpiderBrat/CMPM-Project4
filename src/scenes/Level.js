@@ -1,10 +1,12 @@
 import { Collectable } from "../gameobjects/Collectable.js";
 import { MassObject } from "../gameobjects/MassObject.js";
 import { Player } from "../gameobjects/Player.js";
+import { LEVELS } from "./Menu.js";
 
-export class Start extends Phaser.Scene{
-  constructor(){
-    super('Start');
+export class Level extends Phaser.Scene {
+  constructor(key, mapName) {
+    super(key);
+    this.mapName = mapName;
   }
 
   preload() {
@@ -12,29 +14,37 @@ export class Start extends Phaser.Scene{
     //   this.load.image(`planet${i}`, `assets/kenney_planets/Planets/planet0${i}.png`);
     // }
     this.load.spritesheet('planet_tiles', 'assets/planetsTileset.png',
-      { frameWidth: 1280, frameHeight: 1280});
+      { frameWidth: 1280, frameHeight: 1280 });
     this.load.spritesheet('planet_tiles_32', 'assets/planetsTileset_32px.png',
-      { frameWidth: 32, frameHeight: 32});
-    
-    this.tilemap = this.load.tilemapTiledJSON('testMap', 'assets/maps/TestMap.json');
+      { frameWidth: 32, frameHeight: 32 });
+
+    this.tilemap = this.load.tilemapTiledJSON(this.mapName, `assets/maps/${this.mapName}.json`);
   }
 
-  create(){
-    const map = this.make.tilemap({key: 'testMap', tileWidth: 32, tileHeight: 32});
+  create() {
+
+    // check to ensure the tilemap loaded correctly
+    if (!this.cache.tilemap.exists(this.mapName)) {
+      console.error(`Missing map file: assets/maps/${this.mapName}.json`);
+      this.scene.start('Menu');
+      return;
+    }
+
+    const map = this.make.tilemap({ key: this.mapName, tileWidth: 32, tileHeight: 32 });
     const tilesets = [
       map.addTilesetImage('planetsTileset', 'planet_tiles'),
       map.addTilesetImage('planetsTileset_32px', 'planet_tiles_32')
-      
+
     ];
     map.createLayer('background', tilesets);
 
     this.gravity_group = this.add.group("gravity");
     this.createPlayer(map);
-    this.createObjects(map);  
+    this.createObjects(map);
     this.setupCamera(map);
 
     // TODO: add dedicated HUD
-    this.fuel_label = this.add.text(0, 0, 'Fuel: ' + this.player.fuel, {fontSize: '32px', fill: '#FFFFFF'}).setScrollFactor(0);
+    this.fuel_label = this.add.text(0, 0, 'Fuel: ' + this.player.fuel, { fontSize: '32px', fill: '#FFFFFF' }).setScrollFactor(0);
 
     this.physics.add.collider(this.gravity_group, this.gravity_group);
 
@@ -53,8 +63,8 @@ export class Start extends Phaser.Scene{
 
   createObjects(map) {
     const make = (cls, ObjectClass) => this.objectsOfClass(map, cls)
-        .map(obj => new ObjectClass(this, map, obj, this.player));
-    
+      .map(obj => new ObjectClass(this, map, obj, this.player));
+
     this.massObjects = make('MassObject', MassObject);
     for (var obj of this.massObjects) {
       this.gravity_group.add(obj);
@@ -70,16 +80,33 @@ export class Start extends Phaser.Scene{
 
   objectsOfClass(map, cls) {
     return map.objects
-        .flatMap(layer => layer.objects)
-        .filter(obj => obj.type === cls);
+      .flatMap(layer => layer.objects)
+      .filter(obj => obj.type === cls);
   }
 
-  onWin() {
-    console.log("Win");
-    // TODO
+  // called by player upon making contact with the destination
+  onWin(player) {
+    // console.log("Win");
+    player.disableBody(true, true); // prevent multiple triggers
+
+    // Go to the next level in LEVELS, or the Win screen if this was the last one.
+    const index = LEVELS.findIndex(level => level.key === this.scene.key);
+    const next = LEVELS[index + 1];
+    this.registry.set('cameFromGoal', Boolean(next));
+    this.scene.start(next ? next.key : 'Win');
   }
 
-  update(time){
+  // called by player upon crashing (TODO? or out of bounds?)
+  onLoss() {
+    if (this.dead) return; // only trigger once
+    this.dead = true;
+
+    // TODO play death animation/sound
+
+    this.scene.start('GameOver');
+  }
+
+  update(time) {
     // console.log(this.massObjects);
     for (var obj of this.massObjects) {
       if (obj.type != 'planet') {
@@ -91,7 +118,7 @@ export class Start extends Phaser.Scene{
     this.player.applyGravity(this.player.getGravity(this.massObjects));
 
     // TODO: move to dedicated HUD
-    this.fuel_label.text = "Fuel: " +  Math.trunc(this.player.fuel);
+    this.fuel_label.text = "Fuel: " + Math.trunc(this.player.fuel);
   }
 
 }
