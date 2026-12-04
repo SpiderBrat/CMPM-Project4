@@ -1,3 +1,4 @@
+import { DEFAULT_SPRITE } from "../config.js";
 import { GravityObject } from "./GravityObject.js";
 const ROTATION_SPEED = 100;
 const THRUST_FORCE = 100;
@@ -8,7 +9,7 @@ const FUEL_RATE = 30; // units of fuel used per second of thrust
 
 export class Player extends GravityObject {
   constructor(scene, map, obj) {
-    super(scene, map, obj);
+    super(scene, map, obj, DEFAULT_SPRITE['player']);
     this.fuel = MAX_FUEL;
 
     this.shields = 0;
@@ -46,7 +47,7 @@ export class Player extends GravityObject {
         // calculate direction vector
         let dirVector = Phaser.Math.Vector2.UP;
         let angle = Phaser.Math.DegToRad(this.body.rotation);
-        dirVector.setAngle(angle);
+        dirVector.setAngle(angle - Math.PI / 2); //adjust by 90 deg to acount for angle of 0 being Right not Up
         dirVector.normalize(); // just in case
 
         let acceleration = THRUST_FORCE / this.mass; 

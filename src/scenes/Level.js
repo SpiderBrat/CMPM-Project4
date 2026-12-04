@@ -1,3 +1,4 @@
+import { SPRITES } from "../config.js";
 import { Collectable } from "../gameobjects/Collectable.js";
 import { MassObject } from "../gameobjects/MassObject.js";
 import { Player } from "../gameobjects/Player.js";
@@ -13,11 +14,18 @@ export class Level extends Phaser.Scene {
     // for (var i = 0; i < 10; ++i){
     //   this.load.image(`planet${i}`, `assets/kenney_planets/Planets/planet0${i}.png`);
     // }
+    this.load.image('background','assets/kenney_space-shooter-remastered/Backgrounds/darkPurple.png');
     this.load.spritesheet('planet_tiles', 'assets/planetsTileset.png',
       { frameWidth: 1280, frameHeight: 1280 });
     this.load.spritesheet('planet_tiles_32', 'assets/planetsTileset_32px.png',
       { frameWidth: 32, frameHeight: 32 });
+    // this.load.spritesheet('space_shooter', 'assets/space_shooter_sprites.tsx');
 
+
+    for (var url in SPRITES) {
+      this.load.image(SPRITES[url],`assets/${url}`);
+    }
+    
     this.tilemap = this.load.tilemapTiledJSON(this.mapName, `assets/maps/${this.mapName}.json`);
   }
 
@@ -42,6 +50,8 @@ export class Level extends Phaser.Scene {
     this.createPlayer(map);
     this.createObjects(map);
     this.setupCamera(map);
+
+    this.dead = false;
 
     // TODO: add dedicated HUD
     this.fuel_label = this.add.text(0, 0, 'Fuel: ' + this.player.fuel, { fontSize: '32px', fill: '#FFFFFF' }).setScrollFactor(0);

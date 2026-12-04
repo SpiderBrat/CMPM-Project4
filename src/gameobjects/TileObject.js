@@ -1,12 +1,21 @@
+import { DEFAULT_SPRITE, SPRITES } from "../config.js";
+
 export class TileObject extends Phaser.Physics.Arcade.Sprite {
-  constructor(scene, map, obj) {
+  constructor(scene, map, obj, _key) {
     const { x, y, key, frame } = tileInfo(map, obj);
-    super(scene, x, y, key, frame);
+    if (_key === undefined) {
+      super(scene, x, y, key, frame);
+    } else {
+      super(scene, x, y, _key);
+    }
     scene.add.existing(this);
     scene.physics.add.existing(this);
     // this.scale = 0.025; // may or may not be necessary
 
+    this.setSize(obj.width, obj.height);
+    this.setDisplaySize(obj.width, obj.height);
     applyRotationAndFlip(this, obj);
+    this.body.debugShowBody = true;
   }
 }
 
@@ -23,10 +32,12 @@ export function tileInfo(map, obj) {
   const angle = Phaser.Math.DegToRad(obj.rotation ?? 0);
   const halfW = obj.width / 2;
   const halfH = obj.height / 2;
+
+  // const _key = tileset.image?.key ?? SPRITES[tileset.name.slice(3)];
   return {
     x: obj.x + halfW * Math.cos(angle) + halfH * Math.sin(angle),
     y: obj.y + halfW * Math.sin(angle) - halfH * Math.cos(angle),
-    key: tileset.image.key,
+    key: tileset.image?.key,
     frame: obj.gid - tileset.firstgid,
   };
 }

@@ -1,25 +1,37 @@
 { "compressionlevel":-1,
- "height":10,
+ "height":22,
  "infinite":false,
  "layers":[
         {
-         "data":[13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],
-         "height":10,
+         "data":[13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],
+         "height":22,
          "id":1,
          "name":"background",
          "opacity":1,
          "type":"tilelayer",
          "visible":true,
-         "width":20,
+         "width":40,
          "x":0,
          "y":0
         }, 
@@ -87,6 +99,209 @@
                  "y":176
                 }, 
                 {
+                 "gid":14,
+                 "height":32,
+                 "id":11,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":632,
+                 "y":128
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":12,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":464,
+                 "y":536
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":13,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":216,
+                 "y":608
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":14,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":800,
+                 "y":424
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":15,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":1008,
+                 "y":256
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":17,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":1120,
+                 "y":112
+                }, 
+                {
+                 "gid":14,
+                 "height":32,
+                 "id":16,
+                 "name":"planet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":1000
+                        }],
+                 "rotation":0,
+                 "type":"MassObject",
+                 "visible":true,
+                 "width":32,
+                 "x":464,
+                 "y":264
+                }, 
+                {
                  "gid":17,
                  "height":32,
                  "id":8,
@@ -117,8 +332,8 @@
                  "type":"MassObject",
                  "visible":true,
                  "width":32,
-                 "x":408,
-                 "y":256
+                 "x":1064,
+                 "y":592
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -143,6 +358,97 @@
                  "width":16,
                  "x":200,
                  "y":280
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":18,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":352,
+                 "y":416
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":24,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":312,
+                 "y":312
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":25,
+                 "name":"bad_name",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":376,
+                 "y":320
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":19,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":632,
+                 "y":288
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":20,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":704,
+                 "y":536
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":21,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":1032,
+                 "y":448
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":22,
+                 "name":"fuel_cell",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":864,
+                 "y":176
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -178,11 +484,40 @@
                          "value":100
                         }],
                  "rotation":0,
-                 "type":"player",
+                 "type":"Test_player",
                  "visible":true,
                  "width":32,
                  "x":88,
                  "y":192
+                }, 
+                {
+                 "gid":22,
+                 "height":24,
+                 "id":23,
+                 "name":"player",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"initialVelocityX",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"initialVelocityY",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"mass",
+                         "type":"int",
+                         "value":100
+                        }],
+                 "rotation":0,
+                 "type":"player",
+                 "visible":true,
+                 "width":31.36,
+                 "x":64,
+                 "y":256
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -191,7 +526,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":11,
+ "nextobjectid":26,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -230,9 +565,171 @@
          "tilecount":10,
          "tileheight":32,
          "tilewidth":32
+        }, 
+        {
+         "columns":0,
+         "fillmode":"preserve-aspect-fit",
+         "firstgid":21,
+         "grid":
+            {
+             "height":1,
+             "orientation":"orthogonal",
+             "width":1
+            },
+         "margin":0,
+         "name":"space_shooter_sprites",
+         "spacing":0,
+         "tilecount":24,
+         "tileheight":98,
+         "tiles":[
+                {
+                 "id":1,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/playerShip3_red.png",
+                 "imageheight":75,
+                 "imagewidth":98
+                }, 
+                {
+                 "id":2,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Power-ups\/powerupBlue_shield.png",
+                 "imageheight":33,
+                 "imagewidth":34
+                }, 
+                {
+                 "id":3,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Power-ups\/bolt_gold.png",
+                 "imageheight":30,
+                 "imagewidth":19
+                }, 
+                {
+                 "id":4,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Power-ups\/things_bronze.png",
+                 "imageheight":32,
+                 "imagewidth":32
+                }, 
+                {
+                 "id":7,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_big1.png",
+                 "imageheight":84,
+                 "imagewidth":101
+                }, 
+                {
+                 "id":8,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_big2.png",
+                 "imageheight":98,
+                 "imagewidth":120
+                }, 
+                {
+                 "id":9,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_big3.png",
+                 "imageheight":82,
+                 "imagewidth":89
+                }, 
+                {
+                 "id":10,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_big4.png",
+                 "imageheight":96,
+                 "imagewidth":98
+                }, 
+                {
+                 "id":11,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_med1.png",
+                 "imageheight":43,
+                 "imagewidth":43
+                }, 
+                {
+                 "id":12,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_med3.png",
+                 "imageheight":40,
+                 "imagewidth":45
+                }, 
+                {
+                 "id":13,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_small1.png",
+                 "imageheight":28,
+                 "imagewidth":28
+                }, 
+                {
+                 "id":14,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_small2.png",
+                 "imageheight":26,
+                 "imagewidth":29
+                }, 
+                {
+                 "id":15,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_tiny1.png",
+                 "imageheight":18,
+                 "imagewidth":18
+                }, 
+                {
+                 "id":16,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorBrown_tiny2.png",
+                 "imageheight":15,
+                 "imagewidth":16
+                }, 
+                {
+                 "id":17,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_big1.png",
+                 "imageheight":84,
+                 "imagewidth":101
+                }, 
+                {
+                 "id":18,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_big2.png",
+                 "imageheight":98,
+                 "imagewidth":120
+                }, 
+                {
+                 "id":19,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_big3.png",
+                 "imageheight":82,
+                 "imagewidth":89
+                }, 
+                {
+                 "id":20,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_big4.png",
+                 "imageheight":96,
+                 "imagewidth":98
+                }, 
+                {
+                 "id":21,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_med1.png",
+                 "imageheight":43,
+                 "imagewidth":43
+                }, 
+                {
+                 "id":22,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_med2.png",
+                 "imageheight":40,
+                 "imagewidth":45
+                }, 
+                {
+                 "id":23,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_small1.png",
+                 "imageheight":28,
+                 "imagewidth":28
+                }, 
+                {
+                 "id":24,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_small2.png",
+                 "imageheight":26,
+                 "imagewidth":29
+                }, 
+                {
+                 "id":25,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_tiny1.png",
+                 "imageheight":18,
+                 "imagewidth":18
+                }, 
+                {
+                 "id":26,
+                 "image":"..\/kenney_space-shooter-remastered\/PNG\/Meteors\/meteorGrey_tiny2.png",
+                 "imageheight":15,
+                 "imagewidth":16
+                }],
+         "tilewidth":120
         }],
  "tilewidth":32,
  "type":"map",
  "version":"1.10",
- "width":20
+ "width":40
 }

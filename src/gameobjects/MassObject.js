@@ -24,7 +24,7 @@ export class MassObject extends GravityObject {
 
 
   makeRound(){
-    var radius = this.body.halfWidth -2;
+    var radius = this.body.halfWidth;
     this.body.setCircle(radius);
   }
 

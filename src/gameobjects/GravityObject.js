@@ -1,8 +1,8 @@
 import { TileObject, getProp } from "./TileObject.js";
 
 export class GravityObject extends TileObject {
-  constructor(scene, map, obj) {
-    super(scene, map, obj);
+  constructor(scene, map, obj, _key) {
+    super(scene, map, obj, _key);
     
     this.mass = getProp(obj, 'mass');
     this.setVelocityX(getProp(obj, 'initialVelocityX'));

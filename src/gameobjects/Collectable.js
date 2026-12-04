@@ -1,10 +1,16 @@
 const FUEL_CELL_AMOUNT = 300
 const BLASTER_DURATION = 30 // measured in seconds
 
+import { DEFAULT_SPRITE } from "../config.js";
 import { TileObject, getProp } from "./TileObject.js";
 export class Collectable extends TileObject {
   constructor(scene, map, obj, player) {
-    super(scene, map, obj);
+    // check for default sprite
+    if (obj.name) {
+      var key = DEFAULT_SPRITE[obj.name];
+    }
+
+    super(scene, map, obj, key);
 
     // save the name of the object from tiled to distinguish type
     // expected: 'fuel_cell', 'shield', or 'blasters'
