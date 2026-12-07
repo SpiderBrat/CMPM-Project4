@@ -375,32 +375,6 @@
                 {
                  "gid":15,
                  "height":16,
-                 "id":24,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"Collectable",
-                 "visible":true,
-                 "width":16,
-                 "x":312,
-                 "y":312
-                }, 
-                {
-                 "gid":15,
-                 "height":16,
-                 "id":25,
-                 "name":"bad_name",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"Collectable",
-                 "visible":true,
-                 "width":16,
-                 "x":376,
-                 "y":320
-                }, 
-                {
-                 "gid":15,
-                 "height":16,
                  "id":19,
                  "name":"fuel_cell",
                  "opacity":1,
@@ -410,6 +384,19 @@
                  "width":16,
                  "x":632,
                  "y":288
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":24,
+                 "name":"shield",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":112,
+                 "y":248
                 }, 
                 {
                  "gid":15,
@@ -526,7 +513,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":26,
+ "nextobjectid":25,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -586,7 +573,48 @@
                  "id":1,
                  "image":"..\/kenney_space-shooter-remastered\/PNG\/playerShip3_red.png",
                  "imageheight":75,
-                 "imagewidth":98
+                 "imagewidth":98,
+                 "objectgroup":
+                    {
+                     "draworder":"index",
+                     "id":2,
+                     "name":"",
+                     "objects":[
+                            {
+                             "height":0,
+                             "id":2,
+                             "name":"",
+                             "opacity":1,
+                             "polygon":[
+                                    {
+                                     "x":0,
+                                     "y":0
+                                    }, 
+                                    {
+                                     "x":-49,
+                                     "y":56.25
+                                    }, 
+                                    {
+                                     "x":0,
+                                     "y":75
+                                    }, 
+                                    {
+                                     "x":49,
+                                     "y":56.25
+                                    }],
+                             "rotation":0,
+                             "type":"",
+                             "visible":true,
+                             "width":0,
+                             "x":49,
+                             "y":0
+                            }],
+                     "opacity":1,
+                     "type":"objectgroup",
+                     "visible":true,
+                     "x":0,
+                     "y":0
+                    }
                 }, 
                 {
                  "id":2,

@@ -4,7 +4,7 @@ const ROTATION_SPEED = 100;
 const THRUST_FORCE = 100;
 const MAX_FUEL = 1000;
 const FUEL_RATE = 30; // units of fuel used per second of thrust
-
+const SHIELD_DUR = 300; // milliseconds of shield duration after first collision
 
 
 export class Player extends GravityObject {
@@ -68,7 +68,25 @@ export class Player extends GravityObject {
       
     }
 
+    if (this.shieldEffect) {
+      this.shieldEffect.x = this.x;
+      this.shieldEffect.y = this.y;
+      this.shieldEffect.rotation = Phaser.Math.DegToRad(this.body.rotation);;
+    }
 
+
+  }
+
+  addShieldEffect(){
+    var sprite = this.scene.add.sprite(this.x, this.y, 'shieldEffect');
+    let size = this.displayWidth + 5;
+    sprite.setDisplaySize(size,size);
+    // console.log(sprite);
+    this.shieldEffect = sprite;
+  }
+
+  removeShieldEffect(){
+    this.shieldEffect.destroy();
   }
 
   // Called whenever the player comes into contact with an object  
@@ -82,9 +100,12 @@ export class Player extends GravityObject {
         if (obj.isDestination) {
           this.scene.onWin(this);
         } else {
-          if (this.shields > 0 /* || time since last activated < shield duration*/) {
-            this.shields--;
-            // set duration timer
+          if (this.shields > 0 ) {
+            // knockback
+            this.scene.time.delayedCall(SHIELD_DUR, () => {
+              this.shields--;
+              this.removeShieldEffect();
+            });
           } else {
             this.scene.onLoss();
           }
@@ -95,6 +116,7 @@ export class Player extends GravityObject {
         if (this.fuel > MAX_FUEL) this.fuel = MAX_FUEL;
         break;
       case 'shield':
+        this.addShieldEffect();
         this.shields++
         break;
       case 'blasters':
