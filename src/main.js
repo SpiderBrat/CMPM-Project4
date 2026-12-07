@@ -12,11 +12,16 @@ const config = {
     title: 'Interplanetery Navigator',
     description: '',
     parent: 'game-container',
-    width: 1280,
-    height: 720,
+    width: 640,//1280,
+    height: 360,//720,
     backgroundColor: '#000000',
     pixelArt: true,
-    physics: {default: "arcade", debug: true},
+    physics: {
+        default: "arcade", 
+        arcade: {
+            debug: true
+        },
+        },
     scene: [
         Menu, ...levelScenes, GameOver, Win
     ],

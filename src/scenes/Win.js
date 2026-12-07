@@ -5,11 +5,11 @@ export class Win extends Phaser.Scene {
   }
 
   create() {
-    this.add.text(640, 280, 'YOU WIN!', { fontSize: '128px', fill: '#fac500' })
+    this.add.text(320, 140, 'YOU WIN!', { fontSize: '64px', fill: '#fac500' })
       .setOrigin(0.5)
       .preFX.addGlow(0xfac500, 2);
 
-    this.add.text(640, 520, 'Press ENTER or SPACE', { fontSize: '48px', fill: '#FFF' }).setOrigin(0.5);
+    this.add.text(320, 260, 'Press ENTER or SPACE', { fontSize: '24px', fill: '#FFF' }).setOrigin(0.5);
 
     // event.repeat is true when the key is just being held down from the level,
     // so it only counts a fresh press

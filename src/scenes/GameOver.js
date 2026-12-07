@@ -5,11 +5,11 @@ export class GameOver extends Phaser.Scene {
   }
 
   create() {
-    this.add.text(640, 280, 'YOU CRASHED', { fontSize: '128px', fill: '#d03030' })
+    this.add.text(320, 140, 'YOU CRASHED', { fontSize: '64px', fill: '#d03030' })
       .setOrigin(0.5)
       .preFX.addGlow(0xd03030, 2);
 
-    this.add.text(640, 520, 'Press ENTER or SPACE', { fontSize: '48px', fill: '#FFF' }).setOrigin(0.5);
+    this.add.text(320, 260, 'Press ENTER or SPACE', { fontSize: '24px', fill: '#FFF' }).setOrigin(0.5);
 
     // event.repeat is true when the key is just being held down from the level,
     // so it only counts a fresh press

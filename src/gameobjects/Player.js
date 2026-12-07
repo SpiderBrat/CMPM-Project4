@@ -1,7 +1,7 @@
 import { DEFAULT_SPRITE } from "../config.js";
 import { GravityObject } from "./GravityObject.js";
 const ROTATION_SPEED = 100;
-const THRUST_FORCE = 100;
+const THRUST_FORCE = 50;
 const MAX_FUEL = 1000;
 const FUEL_RATE = 30; // units of fuel used per second of thrust
 const SHIELD_DUR = 300; // milliseconds of shield duration after first collision
@@ -20,7 +20,6 @@ export class Player extends GravityObject {
 
     // handle delta time
     this.last_update = 0;
-
   }
   // Called by the level every frame with its keyboard keys
   update(time, cursors, keys) {
@@ -52,11 +51,18 @@ export class Player extends GravityObject {
 
         let acceleration = THRUST_FORCE / this.mass; 
         let accelVec = new Phaser.Math.Vector2(dirVector.x * acceleration, dirVector.y * acceleration);
+
         // apply acceleration
-        let newVelocityX = this.body.velocity.x + accelVec.x;
-        let newVelocityY = this.body.velocity.y + accelVec.y;
-        this.setVelocityX(newVelocityX);
-        this.setVelocityY(newVelocityY); 
+        let newVelocity = new Phaser.Math.Vector2(this.body.velocity.x + accelVec.x, this.body.velocity.y + accelVec.y);
+        // let newVelocityX = this.body.velocity.x + accelVec.x;
+        // let newVelocityY = this.body.velocity.y + accelVec.y;
+
+        // limit infinite velocity
+        newVelocity.limit(150);
+        // console.log(newVelocity.x, newVelocity.y);
+
+        this.setVelocityX(newVelocity.x);
+        this.setVelocityY(newVelocity.y); 
       }
       if (left || right || thrust) {
         this.fuel -= FUEL_RATE * delta;
@@ -98,6 +104,10 @@ export class Player extends GravityObject {
       case 'planet':  // no break because behavior for planets and asteroids should be the same
       case 'asteroid':
       case 'moon':
+
+        //TESTING
+        // console.log(obj);
+
         if (obj.isDestination) {
           this.scene.onWin(this);
         } else {

@@ -5,7 +5,8 @@ export const SPRITES = {
   'kenney_space-shooter-remastered/PNG/Power-ups/bolt_gold.png' : 'goldBolt',
   'kenney_space-shooter-remastered/PNG/Power-ups/things_bronze.png' : 'bronzeBlaster',
   'kenney_space-shooter-remastered/PNG/Effects/shield3.png' : 'shieldEffect',
-  'kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_med2.png' : 'moon'
+  'kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_med2.png' : 'moon',
+  'dot.png' : 'dot'
 }
 
 export const DEFAULT_SPRITE = {

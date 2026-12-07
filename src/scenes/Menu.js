@@ -20,10 +20,10 @@ export class Menu extends Phaser.Scene {
 
     // One text per level, 2 per row. The number goes under "LEVEL" so it all fits.
     this.levelTexts = LEVELS.map((level, i) => {
-      const x = 320 + (i % 2) * 640;
-      const y = 260 + Math.floor(i / 2) * 200;
+      const x = 180 + (i % 2) * 320; //320 + (i % 2) * 640;
+      const y = 130 + Math.floor(i / 2) * 100; //260 + Math.floor(i / 2) * 200;
       const label = level.name.replace(' ', '\n');
-      const text = this.add.text(x, y, label, { fontSize: '64px', fill: '#FFF', align: 'center' });
+      const text = this.add.text(x, y, label, { fontSize: '32px'/*'64px'*/, fill: '#FFF', align: 'center' }); 
       text.setOrigin(0.5);
       // if (!isLevelUnlocked(this.registry, i)) {
       //   text.setAlpha(0.3);

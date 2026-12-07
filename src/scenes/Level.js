@@ -45,6 +45,7 @@ export class Level extends Phaser.Scene {
 
     ];
     map.createLayer('background', tilesets);
+    var background = this.add.tileSprite(640, 360, 1280, 720, 'background');
 
     this.gravity_group = this.add.group("gravity");
     this.createPlayer(map);
@@ -64,6 +65,8 @@ export class Level extends Phaser.Scene {
   setupCamera(map) {
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+    this.cameras.main.startFollow(this.player, true, 0.1, 1);
+
   }
 
   setupControls() {

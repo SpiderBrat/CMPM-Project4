@@ -12,10 +12,13 @@ export class TileObject extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
     // this.scale = 0.025; // may or may not be necessary
 
-    this.setSize(obj.width, obj.height);
+
+    // this.height = obj.height;
+    // this.width = obj.width;
+    // this.setSize(obj.width, obj.height);
     this.setDisplaySize(obj.width, obj.height);
     applyRotationAndFlip(this, obj);
-    this.body.debugShowBody = true;
+    // this.setDebug(true, true, 0x0000FF);
   }
 }
 

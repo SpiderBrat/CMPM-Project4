@@ -14,7 +14,7 @@ export class GravityObject extends TileObject {
   // get the net force from gravity on this object given all other gravity objects
   // called by Start.
   getGravity(objects) {
-    this.netForce = new Phaser.Math.Vector2(0, 0); // not resetting to zero properly
+    this.netForce = new Phaser.Math.Vector2(0, 0); 
     for (var obj of objects) {
       let forceVec = this.gravityTowards(obj);
       this.netForce.x += forceVec.x;
