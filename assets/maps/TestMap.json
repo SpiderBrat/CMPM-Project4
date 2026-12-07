@@ -77,6 +77,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"hasMoon",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"initialVelocityX",
                          "type":"int",
                          "value":0

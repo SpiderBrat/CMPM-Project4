@@ -126,6 +126,7 @@
   </object>
   <object id="7" name="planet" type="MassObject" gid="14" x="248" y="176" width="32" height="32">
    <properties>
+    <property name="hasMoon" type="bool" value="true"/>
     <property name="initialVelocityX" type="int" value="0"/>
     <property name="initialVelocityY" type="int" value="0"/>
     <property name="mass" type="int" value="1000"/>

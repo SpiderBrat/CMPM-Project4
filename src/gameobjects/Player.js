@@ -97,6 +97,7 @@ export class Player extends GravityObject {
     switch (type) {
       case 'planet':  // no break because behavior for planets and asteroids should be the same
       case 'asteroid':
+      case 'moon':
         if (obj.isDestination) {
           this.scene.onWin(this);
         } else {

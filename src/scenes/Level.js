@@ -117,15 +117,14 @@ export class Level extends Phaser.Scene {
   }
 
   update(time) {
-    // console.log(this.massObjects);
+    // console.log(this.gravity_group);
+    const grav_objects = this.gravity_group.children.entries;
+
     for (var obj of this.massObjects) {
-      if (obj.type != 'planet') {
-        let force = obj.getGravity(this.massObjects);
-        obj.applyGravity(force);
-      }
+      obj.update(grav_objects);
     }
     this.player.update(time, this.cursors, this.keys)
-    this.player.applyGravity(this.player.getGravity(this.massObjects));
+    this.player.applyGravity(this.player.getGravity(grav_objects));
 
     // TODO: move to dedicated HUD
     this.fuel_label.text = "Fuel: " + Math.trunc(this.player.fuel);
