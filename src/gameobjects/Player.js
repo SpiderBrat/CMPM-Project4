@@ -1,13 +1,14 @@
 import { DEFAULT_SPRITE } from "../config.js";
 import { GravityObject } from "./GravityObject.js";
-import { ProjectileObject } from "./ProjectileObject.js";
+import { Laser } from "./ProjectileObject.js";
+
 const ROTATION_SPEED = 100;
 const THRUST_FORCE = 50;
 const MAX_FUEL = 1000;
 const FUEL_RATE = 30; // units of fuel used per second of thrust
 const SHIELD_DUR = 300; // milliseconds of shield duration after first collision
-const BLASTER_DUR = 6000; // milliseconds a blaster powerup is active
-const BLASTER_FIRE_RATE = 400; // milliseconds between blaster shot
+const BLASTER_DUR = 7000; // milliseconds a blaster powerup is active
+const BLASTER_FIRE_RATE = 200; // milliseconds between blaster shot
 
 export class Player extends GravityObject {
   constructor(scene, map, obj) {
@@ -93,7 +94,7 @@ export class Player extends GravityObject {
       if (this.fireRateTimer <= 0) {
         this.fireRateTimer += BLASTER_FIRE_RATE;
         // fire blaster shot
-        new ProjectileObject(this.scene, this.map, this);
+        new Laser(this.scene, this.map, this);
       }
     } else {
       this.blasterTimer = 0;
