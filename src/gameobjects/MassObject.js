@@ -2,7 +2,7 @@ import { DEFAULT_SPRITE } from "../config.js";
 import { GravityObject } from "./GravityObject.js"
 import { getProp } from "./TileObject.js";
 
-const DEFAULT_MOON_DIST = 30;
+const DEFAULT_MOON_DIST = 200;
 const DEFAULT_MOON_START_ANGLE = 0; // degrees
 const DEFAULT_MOON_SPEED = 0.02; // unknown units ... TODO
 
@@ -49,10 +49,12 @@ export class MassObject extends GravityObject {
     let dirVec = Phaser.Math.Vector2.UP;
     dirVec.setAngle(Phaser.Math.DegToRad(this.moonStartAngle));
     dirVec.normalize();
-    let posVec = new Phaser.Math.Vector2(this.x + (dirVec.x * this.moonDist), this.y + (dirVec.y * this.moonDist));
+    let size = this.displayWidth / 5;
+    let dist = this.displayWidth + this.moonDist + size;
+    let posVec = new Phaser.Math.Vector2(this.x + (dirVec.x * dist), this.y + (dirVec.y * dist));
 
     var m = scene.physics.add.sprite(posVec.x, posVec.y, DEFAULT_SPRITE['moon']);
-    let size = this.displayWidth / 5;
+  
     m.setSize(size, size);
     m.setDisplaySize(size, size);
     makeRound(m);
@@ -107,7 +109,10 @@ export class MassObject extends GravityObject {
 }
 
 export function makeRound(obj) {
-  var radius = (obj.body.width / 2) - 2;//(2 * (obj.scaleX));
+  const nonPixeled = (obj.texture.key == "planet_tiles");
+  var scale = nonPixeled ? 120 : 3; // adjust for different widths depending on tileset used
+  var radius = (obj.body.width / 2) - scale;//(2 * (obj.scaleX));
   obj.body.setCircle(radius);
   obj.body.setOffset(obj.width/2 - radius, obj.height/2 - radius);
+  obj.body.setBounce(1);
 }

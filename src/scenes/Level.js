@@ -48,7 +48,7 @@ export class Level extends Phaser.Scene {
 
     ];
     map.createLayer('background', tilesets);
-    var background = this.add.tileSprite(640, 360, 1280, 720, 'background');
+    var background = this.add.tileSprite(640, 360, map.widthInPixels * 2, map.heightInPixels * 2, 'background');
 
     this.gravity_group = this.add.group();
     this.createPlayer(map);

@@ -18,6 +18,8 @@ export class Player extends GravityObject {
     this.fuel = MAX_FUEL;
 
     this.shields = 0;
+    this.shieldBreakTimer = 0;
+    this.breakShield = false; // request shield break at next update
 
     this.blasterTimer = 0;
     this.fireRateTimer = 0;
@@ -86,6 +88,14 @@ export class Player extends GravityObject {
       this.shieldEffect.y = this.y;
       this.shieldEffect.rotation = Phaser.Math.DegToRad(this.body.rotation);;
     }
+    // Break Shield?
+    if (this.shieldBreakTimer > 0) {
+      this.shieldBreakTimer -= deltaMs;
+    } else if (this.breakShield) {
+      this.scene.time.delayedCall(SHIELD_DUR, () => { this.removeShieldEffect(); });
+      this.shieldBreakTimer = SHIELD_DUR;
+    }
+    this.breakShield = false;
 
     if (this.blasterTimer > 0) {
       this.blasterTimer -= deltaMs;      // countdown powerup duration
@@ -104,6 +114,7 @@ export class Player extends GravityObject {
   }
 
   addShieldEffect(){
+    if (this.shields > 0) return; // don't add extra effects if already present
     var sprite = this.scene.add.sprite(this.x, this.y, 'shieldEffect');
     let size = this.displayWidth + 5;
     sprite.setDisplaySize(size,size);
@@ -112,7 +123,11 @@ export class Player extends GravityObject {
   }
 
   removeShieldEffect(){
-    this.shieldEffect.destroy();
+    this.shields--;
+    this.shieldBreakTimer = 0;
+    if (this.shields == 0) {
+      this.shieldEffect.destroy();
+    }
   }
 
   addBlasterEffect(){
@@ -138,10 +153,11 @@ export class Player extends GravityObject {
         } else {
           if (this.shields > 0 ) {
             // knockback
-            this.scene.time.delayedCall(SHIELD_DUR, () => {
-              this.shields--;
-              this.removeShieldEffect();
-            });
+            this.breakShield = true; // checked with this.shieldBreakTimer in next update
+            // this.scene.time.delayedCall(SHIELD_DUR, () => {
+            //   this.shields--;
+            //   this.removeShieldEffect();
+            // });
           } else {
             this.scene.onLoss();
           }

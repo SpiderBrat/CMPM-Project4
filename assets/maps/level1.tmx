@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="80" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="28">
+ <editorsettings>
+  <export target="level1.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="planetsTileset" tilewidth="1280" tileheight="1280" tilecount="10" columns="5">
+  <image source="../planetsTileset.png" width="6400" height="2560"/>
+ </tileset>
+ <tileset firstgid="11" name="space_shooter_sprites" tilewidth="120" tileheight="98" tilecount="24" columns="0">
+  <grid orientation="orthogonal" width="1" height="1"/>
+  <tile id="0">
+   <image source="../kenney_space-shooter-remastered/PNG/playerShip3_red.png" width="98" height="75"/>
+  </tile>
+  <tile id="1">
+   <image source="../kenney_space-shooter-remastered/PNG/Power-ups/bolt_gold.png" width="19" height="30"/>
+  </tile>
+  <tile id="2">
+   <image source="../kenney_space-shooter-remastered/PNG/Power-ups/powerupBlue_shield.png" width="34" height="33"/>
+  </tile>
+  <tile id="3">
+   <image source="../kenney_space-shooter-remastered/PNG/Power-ups/things_bronze.png" width="32" height="32"/>
+  </tile>
+  <tile id="4">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_big1.png" width="101" height="84"/>
+  </tile>
+  <tile id="5">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_big2.png" width="120" height="98"/>
+  </tile>
+  <tile id="6">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_big3.png" width="89" height="82"/>
+  </tile>
+  <tile id="7">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_big4.png" width="98" height="96"/>
+  </tile>
+  <tile id="8">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_med1.png" width="43" height="43"/>
+  </tile>
+  <tile id="9">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_med3.png" width="45" height="40"/>
+  </tile>
+  <tile id="10">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_small1.png" width="28" height="28"/>
+  </tile>
+  <tile id="11">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_small2.png" width="29" height="26"/>
+  </tile>
+  <tile id="12">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_tiny1.png" width="18" height="18"/>
+  </tile>
+  <tile id="13">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorBrown_tiny2.png" width="16" height="15"/>
+  </tile>
+  <tile id="14">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_big1.png" width="101" height="84"/>
+  </tile>
+  <tile id="15">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_big2.png" width="120" height="98"/>
+  </tile>
+  <tile id="16">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_big3.png" width="89" height="82"/>
+  </tile>
+  <tile id="17">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_big4.png" width="98" height="96"/>
+  </tile>
+  <tile id="18">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_med1.png" width="43" height="43"/>
+  </tile>
+  <tile id="19">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_med2.png" width="45" height="40"/>
+  </tile>
+  <tile id="20">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_small1.png" width="28" height="28"/>
+  </tile>
+  <tile id="21">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_small2.png" width="29" height="26"/>
+  </tile>
+  <tile id="22">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_tiny1.png" width="18" height="18"/>
+  </tile>
+  <tile id="23">
+   <image source="../kenney_space-shooter-remastered/PNG/Meteors/meteorGrey_tiny2.png" width="16" height="15"/>
+  </tile>
+ </tileset>
+ <layer id="1" name="background" width="80" height="40">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="2" name="MassObjects">
+  <object id="1" name="planet" type="MassObject" gid="1" x="368" y="400" width="184" height="184">
+   <properties>
+    <property name="hasMoon" type="bool" value="true"/>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+  <object id="4" name="planet" type="MassObject" gid="10" x="816" y="1032" width="160" height="160">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+  <object id="5" name="planet" type="MassObject" gid="8" x="1336" y="392" width="216" height="216">
+   <properties>
+    <property name="hasMoon" type="bool" value="true"/>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+  <object id="6" name="planet" type="MassObject" gid="6" x="1888" y="1064" width="208" height="208">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="isDestination" type="bool" value="true"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+  <object id="7" name="asteroid" type="MassObject" gid="5" x="1128" y="1168" width="80" height="80">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="-100"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="9" name="asteroid" type="MassObject" gid="5" x="592" y="144" width="80" height="80">
+   <properties>
+    <property name="initialVelocityX" type="int" value="30"/>
+    <property name="initialVelocityY" type="int" value="30"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="11" name="asteroid" type="MassObject" gid="5" x="352" y="672" width="32" height="32">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="16" name="asteroid" type="MassObject" gid="5" x="1920" y="216" width="56" height="56">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="17" name="asteroid" type="MassObject" gid="5" x="1768" y="480" width="56" height="56">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="18" name="asteroid" type="MassObject" gid="5" x="1712" y="1216" width="56" height="56">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="19" name="asteroid" type="MassObject" gid="5" x="1152" y="680" width="56" height="56">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="12" name="asteroid" type="MassObject" gid="5" x="536" y="1032" width="80" height="80">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="-100"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="10" name="asteroid" type="MassObject" gid="5" x="168" y="1144" width="80" height="80">
+   <properties>
+    <property name="initialVelocityX" type="int" value="30"/>
+    <property name="initialVelocityY" type="int" value="-30"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="8" name="asteroid" type="MassObject" gid="5" x="2160" y="712" width="80" height="80">
+   <properties>
+    <property name="initialVelocityX" type="int" value="-10"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+  <object id="13" name="planet" type="MassObject" gid="4" x="865" y="544" width="128" height="128">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+  <object id="14" name="planet" type="MassObject" gid="9" x="1472" y="808" width="120" height="120">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="1000"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="3" name="Collectables">
+  <object id="20" name="shield" type="Collectable" gid="13" x="672" y="832" width="34" height="33"/>
+  <object id="22" name="shield" type="Collectable" gid="13" x="1152" y="376" width="34" height="33"/>
+  <object id="23" name="shield" type="Collectable" gid="13" x="1312" y="936" width="34" height="33"/>
+  <object id="24" name="shield" type="Collectable" gid="13" x="2264" y="328" width="34" height="33"/>
+  <object id="21" name="shield" type="Collectable" gid="13" x="272" y="480" width="34" height="33"/>
+  <object id="25" name="fuel_cell" type="Collectable" gid="12" x="912" y="704" width="19" height="30"/>
+  <object id="26" name="fuel_cell" type="Collectable" gid="12" x="1488" y="552" width="19" height="30"/>
+  <object id="27" name="fuel_cell" type="Collectable" gid="12" x="2384" y="1136" width="19" height="30"/>
+ </objectgroup>
+ <objectgroup id="4" name="Player">
+  <object id="2" name="player" type="player" gid="11" x="224" y="672" width="34" height="26.0204">
+   <properties>
+    <property name="initialVelocityX" type="int" value="0"/>
+    <property name="initialVelocityY" type="int" value="0"/>
+    <property name="mass" type="int" value="100"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
