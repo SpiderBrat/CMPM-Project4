@@ -1,4 +1,5 @@
 import { DEFAULT_SPRITE } from "../config.js";
+import { FuelBar } from "./FuelBar.js";
 import { GravityObject } from "./GravityObject.js";
 import { Laser } from "./ProjectileObject.js";
 
@@ -16,6 +17,7 @@ export class Player extends GravityObject {
     this.map = map;
 
     this.fuel = MAX_FUEL;
+    this.fuelBar = new FuelBar(scene, 105, 30, MAX_FUEL);
 
     this.shields = 0;
     this.shieldBreakTimer = 0;
@@ -74,8 +76,9 @@ export class Player extends GravityObject {
         this.setVelocityY(newVelocity.y); 
       }
       if (left || right || thrust) {
-        this.fuel -= FUEL_RATE * delta;
-        if (this.fuel < 0) this.fuel = 0;
+        this.reduceFuel(FUEL_RATE * delta);
+        // this.fuel -= FUEL_RATE * delta;
+        // if (this.fuel < 0) this.fuel = 0;
         //
         // console.log(this.fuel);
       }
@@ -111,6 +114,14 @@ export class Player extends GravityObject {
       this.fireRateTimer = 0;
     }
 
+  }
+
+  reduceFuel(amount) {
+    this.fuel -= amount;
+    this.fuelBar.decrease(Math.min(amount, this.fuel));
+    if (this.fuel <= 0) {
+      this.hp = 0;
+    }
   }
 
   addShieldEffect(){
@@ -154,10 +165,6 @@ export class Player extends GravityObject {
           if (this.shields > 0 ) {
             // knockback
             this.breakShield = true; // checked with this.shieldBreakTimer in next update
-            // this.scene.time.delayedCall(SHIELD_DUR, () => {
-            //   this.shields--;
-            //   this.removeShieldEffect();
-            // });
           } else {
             this.scene.onLoss();
           }
@@ -166,6 +173,7 @@ export class Player extends GravityObject {
       case 'fuel_cell':
         this.fuel += obj.value;
         if (this.fuel > MAX_FUEL) this.fuel = MAX_FUEL;
+        this.fuelBar.increase(obj.value);
         break;
       case 'shield':
         this.addShieldEffect();
