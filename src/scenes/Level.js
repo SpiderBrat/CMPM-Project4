@@ -2,7 +2,10 @@ import { SPRITES } from "../config.js";
 import { Collectable } from "../gameobjects/Collectable.js";
 import { MassObject } from "../gameobjects/MassObject.js";
 import { Player } from "../gameobjects/Player.js";
+import { Asteroid } from "../gameobjects/ProjectileObject.js";
 import { LEVELS } from "./Menu.js";
+
+const ASTEROID_SPAWN_DELAY = 4000; // ms between asteroid spawns
 
 export class Level extends Phaser.Scene {
   constructor(key, mapName) {
@@ -47,17 +50,42 @@ export class Level extends Phaser.Scene {
     map.createLayer('background', tilesets);
     var background = this.add.tileSprite(640, 360, 1280, 720, 'background');
 
-    //this.gravity_group = this.add.group("gravity");
     this.gravity_group = this.add.group();
     this.createPlayer(map);
     this.createObjects(map);
     this.setupCamera(map);
 
-    // add projectiles
-    // this.projectiles = this.physics.add.group("projectiles");
-    this.projectiles = this.physics.add.group();
-    this.physics.add.overlap(this.massObjects, this.projectiles, (target, projectile) => {
-      projectile.destroy();
+    // add lasers
+    this.lasers = this.physics.add.group();
+    // lasers die when hitting a planet
+    this.physics.add.overlap(this.massObjects, this.lasers, (target, laser) => {
+      laser.destroy();
+    });
+
+    // add asteroids
+    this.asteroids = this.physics.add.group();
+    // lasers destroy asteroids
+    this.physics.add.overlap(this.asteroids, this.lasers, (asteroid, laser) => {
+      asteroid.destroy();
+      laser.destroy();
+    });
+
+    // an asteroid calls the onTouch func (kills the player)
+    this.physics.add.overlap(this.player, this.asteroids, (player, asteroid) => {
+      asteroid.destroy();
+      player.onTouch({ type: 'asteroid' });
+    });
+
+    // asteroids break when they hit a planet (massObject)
+    this.physics.add.overlap(this.massObjects, this.asteroids, (target, asteroid) => {
+      asteroid.destroy();
+    });
+
+    // spawn asteroids every once in a while (every ASTEROID_SPAWN_DELAY / 1000 seconds)
+    this.time.addEvent({
+      delay: ASTEROID_SPAWN_DELAY,
+      loop: true,
+      callback: () => this.spawnAsteroid(map),
     });
 
     this.dead = false;
@@ -137,13 +165,54 @@ export class Level extends Phaser.Scene {
     this.player.update(time, this.cursors, this.keys)
     this.player.applyGravity(this.player.getGravity(grav_objects));
 
-    // apply gravity to projectiles
-    for (const p of this.projectiles.getChildren()) {
+    // apply gravity to lasers
+    for (const p of this.lasers.getChildren()) {
       p.applyGravity(p.getGravity(grav_objects));
+    }
+
+    // appy gravity to asteroids and destroy if out of bounds
+    const bounds = this.physics.world.bounds;
+    for (const a of [...this.asteroids.getChildren()]) {
+      a.applyGravity(a.getGravity(grav_objects));
+
+      // clean up once it's flown off the other side
+      if (a.x < bounds.left - 100 || a.x > bounds.right + 100 ||
+          a.y < bounds.top - 100 || a.y > bounds.bottom + 100) {
+        a.destroy();
+      }
     }
 
     // TODO: move to dedicated HUD
     this.fuel_label.text = "Fuel: " + Math.trunc(this.player.fuel);
+  }
+
+  spawnAsteroid(map) {
+    const w = map.widthInPixels;
+    const h = map.heightInPixels;
+    const margin = 50; // spawn off screen
+
+    let x, y, targetX, targetY;
+    if (Phaser.Math.Between(0, 1) === 0) {
+      // left to right
+      x = -margin;
+      y = Phaser.Math.Between(0, h);
+      targetX = w + margin;
+      targetY = Phaser.Math.Between(0, h);
+    } else {
+      // top to bottom
+      x = Phaser.Math.Between(0, w);
+      y = -margin;
+      targetX = Phaser.Math.Between(0, w);
+      targetY = h + margin;
+    }
+
+    // flip direction half the time
+    if (Phaser.Math.Between(0, 1) === 0) {
+      [x, targetX] = [targetX, x];
+      [y, targetY] = [targetY, y];
+    }
+
+    new Asteroid(this, map, x, y, targetX, targetY);
   }
 
 }
