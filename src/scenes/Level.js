@@ -47,10 +47,18 @@ export class Level extends Phaser.Scene {
     map.createLayer('background', tilesets);
     var background = this.add.tileSprite(640, 360, 1280, 720, 'background');
 
-    this.gravity_group = this.add.group("gravity");
+    //this.gravity_group = this.add.group("gravity");
+    this.gravity_group = this.add.group();
     this.createPlayer(map);
     this.createObjects(map);
     this.setupCamera(map);
+
+    // add projectiles
+    // this.projectiles = this.physics.add.group("projectiles");
+    this.projectiles = this.physics.add.group();
+    this.physics.add.overlap(this.massObjects, this.projectiles, (target, projectile) => {
+      projectile.destroy();
+    });
 
     this.dead = false;
 
@@ -128,6 +136,11 @@ export class Level extends Phaser.Scene {
     }
     this.player.update(time, this.cursors, this.keys)
     this.player.applyGravity(this.player.getGravity(grav_objects));
+
+    // apply gravity to projectiles
+    for (const p of this.projectiles.getChildren()) {
+      p.applyGravity(p.getGravity(grav_objects));
+    }
 
     // TODO: move to dedicated HUD
     this.fuel_label.text = "Fuel: " + Math.trunc(this.player.fuel);

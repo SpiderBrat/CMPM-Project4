@@ -441,6 +441,32 @@
                  "width":16,
                  "x":864,
                  "y":176
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":25,
+                 "name":"blasters",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":128,
+                 "y":416
+                }, 
+                {
+                 "gid":15,
+                 "height":16,
+                 "id":26,
+                 "name":"blasters",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"Collectable",
+                 "visible":true,
+                 "width":16,
+                 "x":160,
+                 "y":64
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -518,7 +544,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":25,
+ "nextobjectid":27,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

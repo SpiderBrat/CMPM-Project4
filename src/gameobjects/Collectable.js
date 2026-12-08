@@ -1,5 +1,4 @@
 const FUEL_CELL_AMOUNT = 300
-const BLASTER_DURATION = 30 // measured in seconds
 
 import { DEFAULT_SPRITE } from "../config.js";
 import { TileObject, getProp } from "./TileObject.js";
@@ -32,7 +31,7 @@ export class Collectable extends TileObject {
         return 1;
         break;
       case 'blasters':
-        return BLASTER_DURATION;
+        return 1;
         break;
       default:
         return 0; // unexpected type

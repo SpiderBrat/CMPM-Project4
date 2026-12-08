@@ -40,8 +40,8 @@ export function tileInfo(map, obj) {
   return {
     x: obj.x + halfW * Math.cos(angle) + halfH * Math.sin(angle),
     y: obj.y + halfW * Math.sin(angle) - halfH * Math.cos(angle),
-    key: tileset.image?.key,
-    frame: obj.gid - tileset.firstgid,
+    key: tileset?.image?.key,
+    frame: tileset ? obj.gid - tileset.firstgid : undefined,
   };
 }
 
