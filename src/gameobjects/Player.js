@@ -1,20 +1,25 @@
 import { DEFAULT_SPRITE } from "../config.js";
 import { GravityObject } from "./GravityObject.js";
+import { ProjectileObject } from "./ProjectileObject.js";
 const ROTATION_SPEED = 100;
 const THRUST_FORCE = 50;
 const MAX_FUEL = 1000;
 const FUEL_RATE = 30; // units of fuel used per second of thrust
 const SHIELD_DUR = 300; // milliseconds of shield duration after first collision
-
+const BLASTER_DUR = 6000; // milliseconds a blaster powerup is active
+const BLASTER_FIRE_RATE = 400; // milliseconds between blaster shot
 
 export class Player extends GravityObject {
   constructor(scene, map, obj) {
     super(scene, map, obj, DEFAULT_SPRITE['player']);
+    this.map = map;
+
     this.fuel = MAX_FUEL;
 
     this.shields = 0;
 
-    this.blasters = false;
+    this.blasterTimer = 0;
+    this.fireRateTimer = 0;
     // this.body.debugShowBody = true;
     // this.thrust = getProp(...)
 
@@ -23,7 +28,8 @@ export class Player extends GravityObject {
   }
   // Called by the level every frame with its keyboard keys
   update(time, cursors, keys) {
-    let delta = (time - this.last_update) / 1000;
+    const deltaMs = time - this.last_update // added for timer math
+    const delta = (deltaMs) / 1000;
     // console.log(time);
     this.last_update = time;
     
@@ -80,6 +86,19 @@ export class Player extends GravityObject {
       this.shieldEffect.rotation = Phaser.Math.DegToRad(this.body.rotation);;
     }
 
+    if (this.blasterTimer > 0) {
+      this.blasterTimer -= deltaMs;      // countdown powerup duration
+      this.fireRateTimer -= deltaMs;     // countdown to next shot
+
+      if (this.fireRateTimer <= 0) {
+        this.fireRateTimer += BLASTER_FIRE_RATE;
+        // fire blaster shot
+        new ProjectileObject(this.scene, this.map, this);
+      }
+    } else {
+      this.blasterTimer = 0;
+      this.fireRateTimer = 0;
+    }
 
   }
 
@@ -93,6 +112,11 @@ export class Player extends GravityObject {
 
   removeShieldEffect(){
     this.shieldEffect.destroy();
+  }
+
+  addBlasterEffect(){
+    this.blasterTimer = BLASTER_DUR;
+    this.fireRateTimer = 0;
   }
 
   // Called whenever the player comes into contact with an object  
@@ -131,7 +155,7 @@ export class Player extends GravityObject {
         this.shields++
         break;
       case 'blasters':
-        // activate blasters
+        this.addBlasterEffect();
         break;
       case 'Empty':
         console.log("empty type field: ", obj, "\n");
