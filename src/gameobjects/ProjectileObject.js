@@ -40,6 +40,7 @@ export class Laser extends ProjectileObject {
     super(scene, map, player.x, player.y, 6, 18, DEFAULT_SPRITE['laser'], scene.lasers, LASER_LIFETIME);
     this.setAngle(player.body.rotation);
     this.launch(Phaser.Math.DegToRad(player.body.rotation) - Math.PI / 2, LASER_SPEED);
+    scene.sound.play('laser', { volume: 0.3 });
   }
 }
 

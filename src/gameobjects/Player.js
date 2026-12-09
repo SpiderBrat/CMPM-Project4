@@ -19,10 +19,13 @@ export class Player extends GravityObject {
     this.fuel = MAX_FUEL;
     this.fuelBar = new FuelBar(scene, 105, 30, MAX_FUEL);
 
+    this.thrustSound = scene.sound.add('thrust', { loop: true, volume: 0.3 });
+    scene.events.once('shutdown', () => this.thrustSound.stop());
+
     this.shields = 0;
     this.shieldBreakTimer = 0;
     this.breakShield = false; // request shield break at next update
-
+    
     this.blasterTimer = 0;
     this.fireRateTimer = 0;
     // this.body.debugShowBody = true;
@@ -81,6 +84,13 @@ export class Player extends GravityObject {
         // if (this.fuel < 0) this.fuel = 0;
         //
         // console.log(this.fuel);
+      }
+
+      // thrust sound effect
+      if (thrust && this.fuel > 0) {
+        if (!this.thrustSound.isPlaying) this.thrustSound.play();
+      } else if (this.thrustSound.isPlaying) {
+        this.thrustSound.stop();
       }
     } else {
       
@@ -165,6 +175,7 @@ export class Player extends GravityObject {
           if (this.shields > 0 ) {
             // knockback
             this.breakShield = true; // checked with this.shieldBreakTimer in next update
+            this.scene.sound.play('shieldBreak');
           } else {
             this.scene.onLoss();
           }
@@ -174,13 +185,16 @@ export class Player extends GravityObject {
         this.fuel += obj.value;
         if (this.fuel > MAX_FUEL) this.fuel = MAX_FUEL;
         this.fuelBar.increase(obj.value);
+        this.scene.sound.play('pickup');
         break;
       case 'shield':
         this.addShieldEffect();
         this.shields++
+        this.scene.sound.play('pickup');
         break;
       case 'blasters':
         this.addBlasterEffect();
+        this.scene.sound.play('pickup');
         break;
       case 'Empty':
         console.log("empty type field: ", obj, "\n");
