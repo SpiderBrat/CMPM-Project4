@@ -23,6 +23,15 @@ export class Level extends Phaser.Scene {
     this.load.spritesheet('planet_tiles_32', 'assets/planetsTileset_32px.png',
       { frameWidth: 32, frameHeight: 32 });
     // this.load.spritesheet('space_shooter', 'assets/space_shooter_sprites.tsx');
+    
+    // sound effects
+    this.load.audio('laser', 'assets/audio/kenney_digital-audio/Audio/laser1.ogg');
+    this.load.audio('explosion', 'assets/audio/kenney_sci-fi-sounds/Audio/explosionCrunch_001.ogg');
+    this.load.audio('pickup', 'assets/audio/kenney_digital-audio/Audio/powerUp7.ogg');
+    this.load.audio('shieldBreak', 'assets/audio/kenney_digital-audio/Audio/phaserDown3.ogg');
+    this.load.audio('crash', 'assets/audio/kenney_impact-sounds/Audio/impactMining_000.ogg');
+    this.load.audio('win', 'assets/audio/kenney_digital-audio/Audio/threeTone2.ogg');
+    this.load.audio('thrust', 'assets/audio/kenney_sci-fi-sounds/Audio/thrusterFire_000.ogg');
 
 
     for (var url in SPRITES) {
@@ -68,6 +77,7 @@ export class Level extends Phaser.Scene {
     this.physics.add.overlap(this.asteroids, this.lasers, (asteroid, laser) => {
       asteroid.destroy();
       laser.destroy();
+      this.sound.play('explosion', { volume: 0.5 });
     });
 
     // an asteroid calls the onTouch func (kills the player)
@@ -138,6 +148,8 @@ export class Level extends Phaser.Scene {
     // console.log("Win");
     player.disableBody(true, true); // prevent multiple triggers
 
+    this.sound.play('win');
+
     // Go to the next level in LEVELS, or the Win screen if this was the last one.
     const index = LEVELS.findIndex(level => level.key === this.scene.key);
     const next = LEVELS[index + 1];
@@ -150,7 +162,7 @@ export class Level extends Phaser.Scene {
     if (this.dead) return; // only trigger once
     this.dead = true;
 
-    // TODO play death animation/sound
+    this.sound.play('crash');
 
     this.scene.start('GameOver');
   }
