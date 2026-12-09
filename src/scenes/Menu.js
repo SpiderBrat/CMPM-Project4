@@ -1,9 +1,8 @@
 // name = display name, mapName = name for associated json
 export const LEVELS = [
   { key: 'Level1', name: 'LEVEL 1', mapName: 'level1' },
-  { key: 'Level2', name: 'LEVEL 2', mapName: 'level2' },
-  { key: 'TestLevel', name: 'TEST LEVEL', mapName: 'TestMap' }, // TODO!!!!! REMOVE ONCE OTHER LEVELS ARE COMPLETE
-
+  { key: 'Level2', name: 'LEVEL 2', mapName: 'level2' }
+  // { key: 'TestLevel', name: 'TEST LEVEL', mapName: 'TestMap' }, // TODO!!!!! REMOVE ONCE OTHER LEVELS ARE COMPLETE
 ]
 
 // Level select. Left/right (or A/D) picks an unlocked level, Enter or Space starts it.
